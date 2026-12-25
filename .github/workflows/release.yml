@@ -243,7 +243,10 @@ jobs:
       - build-windows
       - build-macos
       - build-linux
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.create_release }}
+    # macOS ist optional (wenig genutzt, Runner oft ueberlastet): Release
+    # entsteht, sobald Windows und Linux erfolgreich gebaut sind. Ist macOS
+    # erfolgreich, kommen die .dmg mit ins Release.
+    if: ${{ always() && needs.build-windows.result == 'success' && needs.build-linux.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.create_release) }}
 
     steps:
       - name: Checkout code
@@ -256,6 +259,7 @@ jobs:
           path: dist/windows
 
       - name: Download macOS artifacts
+        if: ${{ needs.build-macos.result == 'success' }}
         uses: actions/download-artifact@v8
         with:
           name: macos-artifacts
