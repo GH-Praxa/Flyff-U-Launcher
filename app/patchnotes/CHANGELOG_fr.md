@@ -1,6 +1,20 @@
 # 📦 Notes de patch
 
 ---
+## 🆕 Version 4.0.1
+
+### ✨ Nouvelles fonctionnalités
+- Barre killfeed comme alternative à l'overlay
+- Message optionnel à la fermeture du launcher (ex. « PNJ de buff récupérés ? »)
+- Paramètres → Manette : l'overlay des boutons (△ ○ ✕ □) peut être masqué
+
+### 🐛 Corrections de bugs
+- L'overlay des boutons n'apparaît plus que si une manette est connectée
+- Reconnaissance du niveau (OCR) améliorée
+- Quest Guide : saut vers les quêtes en chaîne corrigé
+- Mise à jour automatique sous Linux corrigée
+
+---
 ## 🆕 Version 4.0.0
 
 ### ✨ Nouvelles fonctionnalités

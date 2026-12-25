@@ -996,8 +996,25 @@ type OverlayPayload = {
         return raw;
     };
 
+    // Overlay nur zeigen, wenn wirklich ein Gamepad verbunden ist — reine
+    // Maus/Tastatur-Spieler sollen die Face-Button-Anzeige nie sehen.
+    // Chromium meldet Pads erst nach der ersten Eingabe am Controller; danach
+    // erscheint das Overlay. Eigener Check (statt des Polling-Loops oben),
+    // weil der im Hintergrund-Tab pausiert.
+    let padPresent = false;
+    const hasConnectedPad = (): boolean => {
+        try {
+            const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+            for (const p of pads) {
+                if (p && p.connected !== false) return true;
+            }
+        }
+        catch { /* ignore */ }
+        return false;
+    };
+
     const renderOverlay = () => {
-        if (!payload?.enabled) {
+        if (!payload?.enabled || !padPresent) {
             if (overlayEl) overlayEl.style.display = "none";
             return;
         }
@@ -1115,6 +1132,20 @@ type OverlayPayload = {
     // kommt nichts — und das ist OK, weil reloadButtonMapping spaeter pusht.
     try { ipcRenderer.send("controller:overlay:request"); }
     catch { /* ignore */ }
+
+    const refreshPadPresence = () => {
+        const now = hasConnectedPad();
+        if (now === padPresent) return;
+        padPresent = now;
+        renderOverlay();
+    };
+    window.addEventListener("gamepadconnected", refreshPadPresence);
+    window.addEventListener("gamepaddisconnected", () => {
+        // Das Event kommt, bevor getGamepads() den Pad entfernt hat.
+        setTimeout(refreshPadPresence, 0);
+    });
+    setInterval(refreshPadPresence, 1000);
+    padPresent = hasConnectedPad();
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", renderOverlay, { once: true });

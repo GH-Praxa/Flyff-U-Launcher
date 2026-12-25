@@ -2661,6 +2661,37 @@ export function openConfigModal(
         controllerPane.append(gamepadRow);
         controllerPane.append(el("div", "ctrlGamepadHint muted", t("controller.gamepad.hint" as TranslationKey)));
 
+        // Belegungs-Overlay (△ ○ ✕ □) im Spielfenster ein-/ausblenden. Wird
+        // sofort gespeichert (wie das Buffer-Ziel) und live an laufende
+        // Spielfenster gepusht. Das Overlay erscheint ohnehin nur, wenn ein
+        // Gamepad verbunden ist.
+        const overlayRow = el("div", "ctrlProfileRow");
+        const overlayLabel = document.createElement("label");
+        overlayLabel.className = "ctrlProfileLabel";
+        overlayLabel.style.cursor = "pointer";
+        const overlayCheckbox = document.createElement("input");
+        overlayCheckbox.type = "checkbox";
+        overlayCheckbox.checked = true;
+        overlayCheckbox.style.marginRight = "8px";
+        overlayLabel.append(overlayCheckbox, document.createTextNode(t("controller.overlay.show" as TranslationKey)));
+        overlayCheckbox.addEventListener("change", async () => {
+            if (!currentControllerProfileId) return;
+            const profileId = currentControllerProfileId;
+            try {
+                await window.api.profilesUpdate?.({
+                    id: profileId,
+                    controller: { showOverlay: overlayCheckbox.checked },
+                } as unknown as Parameters<NonNullable<typeof window.api.profilesUpdate>>[0]);
+                const ctrlApi = (window as unknown as { controllerApi?: { reloadMapping: (id: string) => void } }).controllerApi;
+                ctrlApi?.reloadMapping(profileId);
+            } catch (err) {
+                showToast(`Save failed: ${err instanceof Error ? err.message : String(err)}`, "error");
+            }
+        });
+        overlayRow.append(overlayLabel);
+        controllerPane.append(overlayRow);
+        controllerPane.append(el("div", "ctrlGamepadHint muted", t("controller.overlay.hint" as TranslationKey)));
+
         controllerPane.append(el("div", "ctrlCalibrateHint", t("controller.calibrateHint" as TranslationKey)));
 
         // Name-Slot-Kalibrierung: 8 Card-Slots im Stil der Button-Bindings.
@@ -3062,6 +3093,7 @@ export function openConfigModal(
             // Controller-Auswahl des Profils laden und Dropdown neu fuellen.
             userGamepadId = (p as { controller?: { gamepadId?: string | null } } | undefined)?.controller?.gamepadId ?? null;
             refreshGamepadOptions(lastKnownPadIds);
+            overlayCheckbox.checked = (p as { controller?: { showOverlay?: boolean } } | undefined)?.controller?.showOverlay !== false;
         };
 
         const buildButtonCard = (btnKey: ControllerButtonName): HTMLElement => {

@@ -1,6 +1,20 @@
 # 📦 Yama Notları
 
 ---
+## 🆕 Sürüm 4.0.1
+
+### ✨ Yeni Özellikler
+- Katmana alternatif olarak killfeed çubuğu
+- Başlatıcı kapatılırken isteğe bağlı mesaj (ör. "Buff NPC'leri alındı mı?")
+- Ayarlar → Kumanda: tuş katmanı (△ ○ ✕ □) gizlenebilir
+
+### 🐛 Hata Düzeltmeleri
+- Tuş katmanı artık yalnızca bir kumanda bağlıyken görünür
+- Seviye tanıma (OCR) iyileştirildi
+- Quest Guide: zincir görevlere geçiş düzeltildi
+- Linux'ta otomatik güncelleme düzeltildi
+
+---
 ## 🆕 Sürüm 4.0.0
 
 ### ✨ Yeni Özellikler

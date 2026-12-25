@@ -846,6 +846,13 @@ app.whenReady().then(async () => {
             gamepadIds.delete(profileId);
         }
     };
+    // Profile, bei denen der User das Belegungs-Overlay im Controller-Tab
+    // ausgeschaltet hat. Fehlender Eintrag = Overlay an (Standard).
+    const overlayHiddenProfiles = new Set<string>();
+    const reloadOverlayVisibilityForProfile = (profileId: string, showOverlay: unknown) => {
+        if (showOverlay === false) overlayHiddenProfiles.add(profileId);
+        else overlayHiddenProfiles.delete(profileId);
+    };
     /**
      * Style bestimmt die Default-Belegung: "steamdeck" → STEAMDECK_BUTTON_MAPPING
      * (Paddles auf Skill-Slots 4–7 vorbelegt), alles andere → DEFAULT_BUTTON_MAPPING.
@@ -1140,6 +1147,7 @@ app.whenReady().then(async () => {
                     bufferTargetProfileId?: string | null;
                     style?: string;
                     gamepadId?: string | null;
+                    showOverlay?: boolean;
                 };
             }).controller;
             if (c?.actionPad) actionPadAnchors.set(p.id, c.actionPad);
@@ -1154,6 +1162,7 @@ app.whenReady().then(async () => {
             reloadIconsForProfile(p.id, c);
             reloadBufferTargetForProfile(p.id, c?.bufferTargetProfileId);
             reloadGamepadIdForProfile(p.id, c?.gamepadId);
+            reloadOverlayVisibilityForProfile(p.id, c?.showOverlay);
         }
     }).catch((err) => {
         logErr(err, "Profile cache init");
@@ -1165,7 +1174,7 @@ app.whenReady().then(async () => {
         const baseIc = controllerIcons.get(profileId) ?? {};
         const modIc = modifierIcons.get(profileId);
         return {
-            enabled: true,
+            enabled: !overlayHiddenProfiles.has(profileId),
             // Bevorzugter Controller fuer dieses Profil — der Preload-Polling-
             // Loop waehlt gezielt den Pad mit diesem `gamepad.id`. null =
             // Automatik (erster verbundener Pad).
@@ -1506,6 +1515,7 @@ app.whenReady().then(async () => {
                     bufferTargetProfileId?: string | null;
                     style?: string;
                     gamepadId?: string | null;
+                    showOverlay?: boolean;
                 };
             } | undefined)?.controller;
             reloadButtonMappingsForProfile(profileId, c?.buttons, c?.style);
@@ -1513,6 +1523,7 @@ app.whenReady().then(async () => {
             reloadIconsForProfile(profileId, c);
             reloadBufferTargetForProfile(profileId, c?.bufferTargetProfileId);
             reloadGamepadIdForProfile(profileId, c?.gamepadId);
+            reloadOverlayVisibilityForProfile(profileId, c?.showOverlay);
             // Overlay aktualisieren — laufende Spiel-Views sehen die neuen
             // Bindings sofort, kein Reload noetig.
             pushOverlayToProfile(profileId);

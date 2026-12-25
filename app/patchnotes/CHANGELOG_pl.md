@@ -1,6 +1,20 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Wersja 4.0.1
+
+### ✨ Nowe funkcje
+- Pasek killfeed jako alternatywa dla nakładki
+- Opcjonalna wiadomość przy zamykaniu launchera (np. „Zabrałeś buff NPC?”)
+- Ustawienia → Kontroler: nakładkę przycisków (△ ○ ✕ □) można ukryć
+
+### 🐛 Poprawki błędów
+- Nakładka przycisków pojawia się tylko przy podłączonym kontrolerze
+- Ulepszone rozpoznawanie poziomu (OCR)
+- Quest Guide: naprawiono przejście do questów łańcuchowych
+- Naprawiono automatyczną aktualizację w systemie Linux
+
+---
 ## 🆕 Wersja 4.0.0
 
 ### ✨ Nowe funkcje

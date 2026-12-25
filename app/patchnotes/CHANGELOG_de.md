@@ -1,6 +1,20 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.1
+
+### ✨ Neue Funktionen
+- Killfeed-Leiste als alternative Anzeige zum Overlay
+- Optionale Nachricht beim Schließen des Launchers (z. B. „Buff NPCs eingesteckt?“)
+- Einstellungen → Controller: Tasten-Overlay (△ ○ ✕ □) lässt sich ausblenden
+
+### 🐛 Fehlerbehebungen
+- Tasten-Overlay erscheint nur noch, wenn ein Controller verbunden ist
+- Level-Erkennung (OCR) verbessert
+- Quest Guide: Sprung zu Kettenquests repariert
+- Auto-Update unter Linux repariert
+
+---
 ## 🆕 Version 4.0.0
 
 ### ✨ Neue Funktionen

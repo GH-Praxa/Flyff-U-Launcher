@@ -1,6 +1,20 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.1
+
+### ✨ New Features
+- Killfeed bar as an alternative display to the overlay
+- Optional message when closing the launcher (e.g. "Picked up buff NPCs?")
+- Settings → Controller: the button overlay (△ ○ ✕ □) can be hidden
+
+### 🐛 Bug Fixes
+- The button overlay now only appears when a controller is connected
+- Improved level recognition (OCR)
+- Quest Guide: jumping to chain quests fixed
+- Auto-update on Linux fixed
+
+---
 ## 🆕 Version 4.0.0
 
 ### ✨ New Features

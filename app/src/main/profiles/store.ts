@@ -149,6 +149,11 @@ export type ProfileController = {
      * = Automatik (erster verbundener Pad, bisheriges Verhalten).
      */
     gamepadId?: string | null;
+    /**
+     * Belegungs-Overlay (△ ○ ✕ □) im Spielfenster anzeigen. `undefined` =
+     * an (Standard). Das Overlay erscheint ohnehin nur bei verbundenem Gamepad.
+     */
+    showOverlay?: boolean;
 };
 export type Profile = {
     id: string;
@@ -391,6 +396,11 @@ function normalizeController(v: unknown): ProfileController | undefined {
     } else if (gamepadIdRaw === null) {
         // explizit auf null gesetzt → Automatik-Marker behalten
         out.gamepadId = null;
+        any = true;
+    }
+
+    if (typeof obj.showOverlay === "boolean") {
+        out.showOverlay = obj.showOverlay;
         any = true;
     }
 
