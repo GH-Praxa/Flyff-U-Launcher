@@ -8,6 +8,7 @@
 - Warnung beim Beenden: neues Beispiel „Dailys erledigt? Buff NPCs weggepackt?“
 
 ### 🐛 Fehlerbehebungen
+- Tabs-Leiste ein/aus und Tab-Wechsel per Hotkey funktionieren jetzt auch in Layout-Fenstern und zusätzlichen Fenstern
 - Tabs-Leiste ausblenden: Das Spiel nutzt jetzt die volle Höhe statt eines leeren Streifens
 - Warnung beim Beenden erscheint auch bei leerem Textfeld (mit Beispieltext)
 

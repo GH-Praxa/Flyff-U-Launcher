@@ -35,11 +35,25 @@ export function createHotkeysManager(deps: HotkeysDeps) {
         registeredHotkeys.length = 0;
     };
 
+    /**
+     * Fokussiertes Session-Fenster (Tab-Fenster): das Legacy-Singleton ODER
+     * eines aus der Multi-Window-Registry (Layouts, "In neuem Fenster").
+     * Vorher kannten die Tab-Hotkeys nur das Singleton und taten in
+     * Registry-Fenstern nichts.
+     */
+    const getFocusedSessionWindow = (): BrowserWindow | null => {
+        const focused = BrowserWindow.getFocusedWindow();
+        if (!focused || focused.isDestroyed()) return null;
+        const sessionWin = deps.getSessionWindow();
+        if (sessionWin && !sessionWin.isDestroyed() && focused.id === sessionWin.id) return focused;
+        if (deps.getRegistryWindows().some((w) => !w.isDestroyed() && w.id === focused.id)) return focused;
+        return null;
+    };
+
     const isFlyffWindowFocused = (): boolean => {
+        if (getFocusedSessionWindow()) return true;
         const focused = BrowserWindow.getFocusedWindow();
         if (!focused) return false;
-        const sessionWin = deps.getSessionWindow();
-        if (sessionWin && !sessionWin.isDestroyed() && focused.id === sessionWin.id) return true;
         const instanceIds = new Set(deps.getInstances().all().map((e) => e.win.id));
         return instanceIds.has(focused.id);
     };
@@ -54,10 +68,9 @@ export function createHotkeysManager(deps: HotkeysDeps) {
     };
 
     const sendTabNavigate = (dir: "prev" | "next") => {
-        const sessionWin = deps.getSessionWindow();
-        if (!sessionWin || sessionWin.isDestroyed()) return;
-        if (!isFlyffWindowFocused()) return;
-        sessionWin.webContents.send("clientHotkey:navigate", { dir });
+        const target = getFocusedSessionWindow();
+        if (!target) return;
+        target.webContents.send("clientHotkey:navigate", { dir });
     };
 
     const focusNextInstanceWindow = () => {
@@ -70,6 +83,11 @@ export function createHotkeysManager(deps: HotkeysDeps) {
         for (const entry of deps.getInstances().all()) {
             if (entry.win && !entry.win.isDestroyed()) {
                 windows.push({ id: entry.win.id, win: entry.win });
+            }
+        }
+        for (const w of deps.getRegistryWindows()) {
+            if (!w.isDestroyed() && !windows.some((x) => x.id === w.id)) {
+                windows.push({ id: w.id, win: w });
             }
         }
         const ordered = windows.sort((a, b) => a.id - b.id);
@@ -165,10 +183,9 @@ export function createHotkeysManager(deps: HotkeysDeps) {
         }, "sidePanelToggle");
 
         registerOne(hotkeys.tabBarToggle ?? null, () => {
-            const sessionWin = deps.getSessionWindow();
-            if (!sessionWin || sessionWin.isDestroyed()) return;
-            if (!isFlyffWindowFocused()) return;
-            sessionWin.webContents.send("clientHotkey:toggleTabBar");
+            const target = getFocusedSessionWindow();
+            if (!target) return;
+            target.webContents.send("clientHotkey:toggleTabBar");
         }, "tabBarToggle");
 
         registerOne(hotkeys.tabPrev ?? null, () => sendTabNavigate("prev"), "tabPrev");

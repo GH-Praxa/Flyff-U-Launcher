@@ -8,6 +8,7 @@
 - Ostrzeżenie przy zamykaniu: nowy przykład „Dailies zrobione? NPC buffów schowane?”
 
 ### 🐛 Poprawki błędów
+- Skróty przełączania paska kart i zmiany kart działają teraz także w oknach układów i dodatkowych oknach
 - Ukrywanie paska kart: gra zajmuje teraz pełną wysokość zamiast pustego paska
 - Ostrzeżenie przy zamykaniu pojawia się także przy pustym polu (z tekstem przykładu)
 

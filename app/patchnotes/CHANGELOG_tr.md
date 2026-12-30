@@ -8,6 +8,7 @@
 - Çıkış uyarısı: yeni örnek "Günlük görevler bitti mi? Buff NPC'leri toplandı mı?"
 
 ### 🐛 Hata Düzeltmeleri
+- Sekme çubuğu ve sekme değiştirme kısayolları artık düzen pencerelerinde ve ek pencerelerde de çalışıyor
 - Sekme çubuğunu gizleme: oyun artık boş bir şerit yerine tüm yüksekliği kullanıyor
 - Çıkış uyarısı alan boşken de görünür (örnek metinle)
 

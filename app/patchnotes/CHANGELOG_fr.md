@@ -8,6 +8,7 @@
 - Avertissement de fermeture : nouvel exemple « Quêtes journalières faites ? PNJ de buff rangés ? »
 
 ### 🐛 Corrections de bugs
+- Les raccourcis de la barre d'onglets et de changement d'onglet fonctionnent aussi dans les fenêtres de disposition et les fenêtres supplémentaires
 - Masquer la barre d'onglets : le jeu utilise désormais toute la hauteur au lieu de laisser une bande vide
 - L'avertissement de fermeture s'affiche aussi si le champ est vide (avec le texte d'exemple)
 

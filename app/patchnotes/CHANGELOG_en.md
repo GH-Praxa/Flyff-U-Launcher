@@ -8,6 +8,7 @@
 - Exit warning: new example "Dailies done? Buff NPCs put away?"
 
 ### 🐛 Bug Fixes
+- Tabs bar toggle and tab switching hotkeys now also work in layout windows and additional windows
 - Hiding the tabs bar: the game now uses the full height instead of leaving an empty strip
 - Exit warning also appears when the text box is empty (shows the example text)
 
