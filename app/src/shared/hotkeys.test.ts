@@ -40,7 +40,7 @@ describe('Hotkey Utilities', () => {
         it('should use fallback for missing values', () => {
             const result = normalizeHotkeySettings({}, DEFAULT_HOTKEYS);
             expect(result.toggleOverlays).toEqual(DEFAULT_HOTKEYS.toggleOverlays);
-            expect(result.tabBarToggle).toBeNull(); // DEFAULT_HOTKEYS.tabBarToggle is null
+            expect(result.tabBarToggle).toEqual(DEFAULT_HOTKEYS.tabBarToggle);
         });
 
         it('should preserve valid values', () => {
@@ -62,11 +62,11 @@ describe('Hotkey Utilities', () => {
 
         it('should return null when sanitize fails and fallback is null', () => {
             const input = {
-                tabBarToggle: ['T'], // invalid: too short
+                tabPrev: ['T'], // invalid: too short
             };
             const result = normalizeHotkeySettings(input, DEFAULT_HOTKEYS);
-            // Should fall back to DEFAULT_HOTKEYS.tabBarToggle which is null
-            expect(result.tabBarToggle).toBeNull();
+            // Should fall back to DEFAULT_HOTKEYS.tabPrev which is null
+            expect(result.tabPrev).toBeNull();
         });
     });
 

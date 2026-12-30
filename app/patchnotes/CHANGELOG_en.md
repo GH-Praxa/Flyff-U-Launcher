@@ -1,6 +1,17 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.2
+
+### ✨ New Features
+- "Tabs bar: toggle" hotkey defaults to Ctrl+Shift+H on new installs
+- Exit warning: new example "Dailies done? Buff NPCs put away?"
+
+### 🐛 Bug Fixes
+- Hiding the tabs bar: the game now uses the full height instead of leaving an empty strip
+- Exit warning also appears when the text box is empty (shows the example text)
+
+---
 ## 🆕 Version 4.0.1
 
 ### ✨ New Features

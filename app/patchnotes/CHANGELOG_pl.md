@@ -1,6 +1,17 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Wersja 4.0.2
+
+### ✨ Nowe funkcje
+- Skrót „Pasek kart: przełącz” domyślnie Ctrl+Shift+H przy nowych instalacjach
+- Ostrzeżenie przy zamykaniu: nowy przykład „Dailies zrobione? NPC buffów schowane?”
+
+### 🐛 Poprawki błędów
+- Ukrywanie paska kart: gra zajmuje teraz pełną wysokość zamiast pustego paska
+- Ostrzeżenie przy zamykaniu pojawia się także przy pustym polu (z tekstem przykładu)
+
+---
 ## 🆕 Wersja 4.0.1
 
 ### ✨ Nowe funkcje

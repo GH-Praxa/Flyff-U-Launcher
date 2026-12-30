@@ -101,7 +101,7 @@ export function formatHotkey(chord?: HotkeyChord | null): string {
 export const DEFAULT_HOTKEYS: Hotkeys = {
     toggleOverlays: ["Ctrl", "Alt", "1"],
     sidePanelToggle: ["Ctrl", "Shift", "O"],
-    tabBarToggle: null,
+    tabBarToggle: ["Ctrl", "Shift", "H"],
     tabPrev: null,
     tabNext: null,
     nextInstance: null,

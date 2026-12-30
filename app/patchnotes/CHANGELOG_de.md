@@ -1,6 +1,17 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.2
+
+### ✨ Neue Funktionen
+- Hotkey „Tabs-Leiste ein/aus“ ist bei neuen Installationen mit Strg+Umschalt+H vorbelegt
+- Warnung beim Beenden: neues Beispiel „Dailys erledigt? Buff NPCs weggepackt?“
+
+### 🐛 Fehlerbehebungen
+- Tabs-Leiste ausblenden: Das Spiel nutzt jetzt die volle Höhe statt eines leeren Streifens
+- Warnung beim Beenden erscheint auch bei leerem Textfeld (mit Beispieltext)
+
+---
 ## 🆕 Version 4.0.1
 
 ### ✨ Neue Funktionen

@@ -2203,7 +2203,12 @@ export async function renderSession(root: HTMLElement) {
 
         const tabsMeasured = Math.round(tabsBar.getBoundingClientRect().height);
         let tabsH: number;
-        if (tabsMeasured > 0) {
+        if (tabsBar.classList.contains("isHidden")) {
+            // Per Hotkey "Tabs bar: toggle" ausgeblendet: Spiel bekommt die
+            // volle Hoehe. Ohne diesen Zweig griff der lastNonZeroTabsH-
+            // Fallback und liess einen leeren Streifen ueber dem Spiel stehen.
+            tabsH = 0;
+        } else if (tabsMeasured > 0) {
             tabsH = tabsMeasured;
             lastNonZeroTabsH = tabsMeasured;
         } else {
@@ -2904,10 +2909,13 @@ export async function renderSession(root: HTMLElement) {
                 try {
                     const settings = await loadClientSettings();
                     if (settings?.exitWarningEnabled) {
-                        const msg = (settings.exitWarningMessage ?? "").trim();
-                        if (msg.length > 0) {
-                            confirmed = await promptExitWarning(msg);
-                        }
+                        // Leeres Feld → Beispieltext (Platzhalter) zeigen,
+                        // sonst wirkt der eingeschaltete Schalter kaputt.
+                        const custom = (settings.exitWarningMessage ?? "").trim();
+                        const msg = custom.length > 0
+                            ? custom
+                            : t("config.client.exitWarning.placeholder" as TranslationKey);
+                        confirmed = await promptExitWarning(msg);
                     }
                 }
                 catch (err) {

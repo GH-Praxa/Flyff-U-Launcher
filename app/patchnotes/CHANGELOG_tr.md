@@ -1,6 +1,17 @@
 # 📦 Yama Notları
 
 ---
+## 🆕 Sürüm 4.0.2
+
+### ✨ Yeni Özellikler
+- "Sekme çubuğu: aç/kapat" kısayolu yeni kurulumlarda varsayılan olarak Ctrl+Shift+H
+- Çıkış uyarısı: yeni örnek "Günlük görevler bitti mi? Buff NPC'leri toplandı mı?"
+
+### 🐛 Hata Düzeltmeleri
+- Sekme çubuğunu gizleme: oyun artık boş bir şerit yerine tüm yüksekliği kullanıyor
+- Çıkış uyarısı alan boşken de görünür (örnek metinle)
+
+---
 ## 🆕 Sürüm 4.0.1
 
 ### ✨ Yeni Özellikler

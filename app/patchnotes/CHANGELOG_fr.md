@@ -1,6 +1,17 @@
 # 📦 Notes de patch
 
 ---
+## 🆕 Version 4.0.2
+
+### ✨ Nouvelles fonctionnalités
+- Raccourci « Barre d'onglets : afficher/masquer » par défaut Ctrl+Maj+H sur les nouvelles installations
+- Avertissement de fermeture : nouvel exemple « Quêtes journalières faites ? PNJ de buff rangés ? »
+
+### 🐛 Corrections de bugs
+- Masquer la barre d'onglets : le jeu utilise désormais toute la hauteur au lieu de laisser une bande vide
+- L'avertissement de fermeture s'affiche aussi si le champ est vide (avec le texte d'exemple)
+
+---
 ## 🆕 Version 4.0.1
 
 ### ✨ Nouvelles fonctionnalités
