@@ -1,4 +1,5 @@
 import { BrowserWindow, globalShortcut } from "electron";
+import { captureGameImage } from "./screenshot";
 import path from "path";
 import fsp from "fs/promises";
 import { app } from "electron";
@@ -117,7 +118,7 @@ export function createHotkeysManager(deps: HotkeysDeps) {
             const locale = deps.getLocale();
             const settingsSnap = await deps.getClientSettings().catch((): null => null);
             const effectiveTtlMs = Math.min(60, Math.max(1, settingsSnap?.toastDurationSeconds ?? deps.getToastDurationMs() / 1000)) * 1000;
-            const image = await target.webContents.capturePage();
+            const image = await captureGameImage(target);
             const buffer = image.toPNG();
             const picturesDir = path.join(app.getPath("pictures"), "Flyff-U-Launcher");
             await fsp.mkdir(picturesDir, { recursive: true });

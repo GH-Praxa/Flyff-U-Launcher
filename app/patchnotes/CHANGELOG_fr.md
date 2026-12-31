@@ -1,6 +1,12 @@
 # 📦 Notes de patch
 
 ---
+## 🆕 Version 4.0.3
+
+### 🐛 Corrections de bugs
+- Le raccourci de capture d'écran capture désormais le jeu au lieu d'une zone vide (fenêtres à onglets et dispositions, sans la barre d'onglets)
+
+---
 ## 🆕 Version 4.0.2
 
 ### ✨ Nouvelles fonctionnalités

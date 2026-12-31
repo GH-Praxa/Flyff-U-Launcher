@@ -1,6 +1,12 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.3
+
+### 🐛 Bug Fixes
+- Screenshot hotkey now captures the game instead of an empty area (tab windows and layouts, without the tabs bar)
+
+---
 ## 🆕 Version 4.0.2
 
 ### ✨ New Features

@@ -1,6 +1,12 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Version 4.0.3
+
+### 🐛 Fehlerbehebungen
+- Screenshot-Hotkey zeigt jetzt das Spiel statt einer leeren Fläche (Tab-Fenster und Layouts, ohne Tab-Leiste)
+
+---
 ## 🆕 Version 4.0.2
 
 ### ✨ Neue Funktionen

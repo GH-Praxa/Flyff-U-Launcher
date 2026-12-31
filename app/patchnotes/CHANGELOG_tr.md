@@ -1,6 +1,12 @@
 # 📦 Yama Notları
 
 ---
+## 🆕 Sürüm 4.0.3
+
+### 🐛 Hata Düzeltmeleri
+- Ekran görüntüsü kısayolu artık boş bir alan yerine oyunu yakalıyor (sekme pencereleri ve düzenler, sekme çubuğu olmadan)
+
+---
 ## 🆕 Sürüm 4.0.2
 
 ### ✨ Yeni Özellikler

@@ -1,6 +1,12 @@
 # 📦 Patchnotes
 
 ---
+## 🆕 Wersja 4.0.3
+
+### 🐛 Poprawki błędów
+- Skrót zrzutu ekranu zapisuje teraz grę zamiast pustego obszaru (okna kart i układy, bez paska kart)
+
+---
 ## 🆕 Wersja 4.0.2
 
 ### ✨ Nowe funkcje
